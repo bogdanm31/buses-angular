@@ -4,7 +4,7 @@ import { CardComponent } from '@/components/card/card.component';
 import { TimestampService } from '@/services/timestamp.service';
 
 @Component({
-  selector: 'app-bus',
+  selector: 'feature-bus',
   standalone: true,
   imports: [CardComponent],
   templateUrl: './bus.component.html',

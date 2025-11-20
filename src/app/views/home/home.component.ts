@@ -1,37 +1,27 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { BusDetails } from '@/utils/types/bus';
 import { BusesService } from '@/services/buses.service';
-import { BusComponent } from '@/features/bus/bus.component';
+import { StationComponent } from '@/features/station/station.component';
 import { Station } from '@/utils/types/station';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [BusComponent],
+  imports: [StationComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   providers: [BusesService]
 })
 export class HomeComponent implements OnInit {
-  station = signal<Station>({
-    id: '0',
-    name: ''  
-  })
-  buses = signal<BusDetails[]>([]);
-  busesService = inject(BusesService)
+  stations = signal<Station[]>([]);
+  busesService = inject(BusesService);
   isLoading = signal<boolean>(false);
 
   ngOnInit(): void {
     this.isLoading.set(true);
     this.busesService
-      .getBuses()
+      .getStations()
       .subscribe(response => {
-        const {
-          station,
-          buses
-        } = response.data;
-        this.station.set(station);
-        this.buses.set(buses);
+        this.stations.set(response.data);
         this.isLoading.set(false);
       });
   }

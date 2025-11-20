@@ -1,0 +1,12 @@
+<app-card>
+  <div class="row align-items-center">
+    <div class="col-auto font-0" data-testid="icon">
+      <img src="/img/bus.svg" alt="" />
+    </div>
+    <div class="row col pl-0">
+      <div class="col-12 col-lg pl-0_5" data-testid="bus">
+        <a [routerLink]="['/stops', stop().id]">{{ stop().name }}</a>
+      </div>
+    </div>
+  </div>
+</app-card>

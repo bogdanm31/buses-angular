@@ -67,8 +67,8 @@ section {
 }
 
 main {
-  height: calc(100vh - #{$headerHeight});
-  max-height: calc(100vh - #{$headerHeight});
+  height: 100%;
+  min-height: 100%;
   position: relative;
   width: 90%;
   max-width: 50rem;
