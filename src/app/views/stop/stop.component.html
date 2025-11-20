@@ -1,0 +1,31 @@
+@if (stop()) {
+  <div class="page-title h2 fb mb-1_5 mb-lg-5" data-testid="page-title">
+    Buses ariving to
+  </div>
+  <div
+    class="px-lg-1 h1 biggest-lg fb mb-2_5"
+    data-testid="loading-msg"
+  >
+    {{ stop().name }}
+  </div>
+  
+  <div class="px-lg-1">
+    <ul class="buses-list" data-testid="buses-list">
+      @for(bus of buses(); track bus.tripId) {  
+        <li>
+          <feature-bus [bus]="bus" />
+        </li>
+      }
+    </ul>
+  </div>
+} @else {
+  <div class="page-title h2 fb mb-1_5 mb-lg-5" data-testid="page-title">
+    &nbsp;
+  </div>
+  <div
+    class="px-lg-1 h1 biggest-lg fb mb-2_5"
+    data-testid="loading-msg"
+  >
+    No stop with the specified id found!
+  </div>
+}

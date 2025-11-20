@@ -8,4 +8,20 @@ export const routes: Routes = [{
       m => m.HomeComponent
     )
   }
+}, {
+  path: 'stations/:id',
+  pathMatch: 'full',
+  loadComponent() {
+    return import('./views/station/station.component').then(
+      m => m.StationComponent
+    )
+  }
+}, {
+  path: 'stops/:id',
+  pathMatch: 'full',
+  loadComponent() {
+    return import('./views/stop/stop.component').then(
+      m => m.StopComponent
+    )
+  }
 }];

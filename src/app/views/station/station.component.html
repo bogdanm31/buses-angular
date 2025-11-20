@@ -1,0 +1,31 @@
+@if (station()) {
+  <div class="page-title h2 fb mb-1_5 mb-lg-5" data-testid="page-title">
+    Stops list for station
+  </div>
+  <div
+    class="px-lg-1 h1 biggest-lg fb mb-2_5"
+    data-testid="loading-msg"
+  >
+    {{ station().name }}
+  </div>
+  
+  <div class="px-lg-1">
+    <ul class="buses-list" data-testid="buses-list">
+      @for(stop of stops(); track stop.id) {  
+        <li>
+          <feature-stop [stop]="stop" />
+        </li>
+      }
+    </ul>
+  </div>
+} @else {
+  <div class="page-title h2 fb mb-1_5 mb-lg-5" data-testid="page-title">
+    &nbsp;
+  </div>
+  <div
+    class="px-lg-1 h1 biggest-lg fb mb-2_5"
+    data-testid="loading-msg"
+  >
+    No stop with the specified id found!
+  </div>
+}
